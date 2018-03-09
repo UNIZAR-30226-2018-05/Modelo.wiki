@@ -52,7 +52,7 @@ Consigue de la API el fichero de la cancion con el id y crea con ellas un objeto
 Consigue de la API las Playlist con un nombre concreto y crea con ellas un objeto List<SongList>.
 * name: Nombre de las playlist a buscar.
 * pag: Página de la lista a conseguir.
-* limit: Número máximo de canciones que tiene cada página.
+* limit: Número máximo de playlists que tiene cada página.
 
 
 ### fetchPlaylistByOwner(owner: User, pag: Int, limit: Int) : List<SongList>
@@ -60,14 +60,14 @@ Consigue de la API las Playlist con un nombre concreto y crea con ellas un objet
 Consigue de la API las Playlist de un usuario concreto y crea con ellas un objeto List<SongList>.
 * owner: Propietario de las playlist a buscar.
 * pag: Página de la lista a conseguir.
-* limit: Número máximo de canciones que tiene cada página.
+* limit: Número máximo de playlists que tiene cada página.
 
 
 ### fetchPlaylistById(id: String, pag: Int, limit: Int) : SongList
 Consigue de la API las Playlist con un Id concreto y crea con ellas un objeto SongList.
 * id: Id de la playlist a buscar.
 * pag: Página de la lista a conseguir.
-* limit: Número máximo de canciones que tiene cada página.
+* limit: Número máximo de playlists que tiene cada página.
 
 
 ### createPlaylist(name: String, description: String)
@@ -98,7 +98,43 @@ Añade una canción a una playlist
 ### deleteSongFromPlaylist(idList: String, idSong: String)
 Elimina una canción de una playlist
 * idList: Id de la playlist a la que se quiere quitar la canción.
-* idSong: Id de la cancion que se quiere quitar de la playlist.
+* idSong: Id de la canción que se quiere quitar de la playlist.
+
+
+### fetchProfileByName(name: String, pag: Int, limit: Int) : List<User>
+Consigue de la API los usuarios con un nombre concreto y crea con ellos un objeto List<User>.
+* name: Nombre del usuario o los usuarios a buscar.
+* pag: Página de la lista a conseguir.
+* limit: Número máximo de usuarios que tiene cada página.
+
+
+### fetchProfileByUsername(username: String, pag: Int, limit: Int) : User
+Consigue de la API el usuario con un username concreto y crea con el un objeto User.
+* username: Username del usuario a buscar.
+* pag: Página de la lista a conseguir.
+* limit: Número máximo de usuarios que tiene cada página.
+
+
+### fetchProfileById(id: String, pag: Int, limit: Int) : User
+Consigue de la API el usuario con un id concreto y crea con el un objeto User.
+* id: ID del usuario a buscar.
+* pag: Página de la lista a conseguir.
+* limit: Número máximo de usuarios que tiene cada página.
+
+
+### signupUser(user: User)
+Registra un nuevo usuario en la BD
+* user: Usuario a registrar.
+
+
+### loginUser(user: User)
+Login un nuevo usuario en la BD
+* user: Usuario a hacer login.
+
+
+### logoutUser(user: User)
+Logout un nuevo usuario en la BD
+* user: Usuario a hacer logout.
 _[...]_
 
 ## cierzo.modelo.interfaces.user
