@@ -74,6 +74,31 @@ Consigue de la API las Playlist con un Id concreto y crea con ellas un objeto So
 Añade a la BD una playlist nueva
 * name: Nombre de la playlist a crear.
 * description: Descripción de la playlist a crear.
+
+
+### updatePlaylist(id: String, songList: SongList, name: String, description: String)
+Actualiza en la BD la playlist que posee el ID 
+* id: Id de la playlist que se quiere actualizar.
+* songList: El nuevo conjunto de canciones que se quiere enviar.
+* name: Nombre de la playlist a actualizar.
+* description: Descripción de la playlist a crear.
+
+
+### deletePlaylist(id: String): Int
+Elimina en la BD la playlist que posee el ID y devuelve un Entero
+* id: Id de la playlist que se quiere eliminar.
+
+
+### addSongToPlaylist(idList: String, idSong: String)
+Añade una canción a una playlist
+* idList: Id de la playlist a la que se quiere añadir la canción.
+* idSong: Id de la cancion que se quiere añadir a la playlist.
+
+
+### deleteSongFromPlaylist(idList: String, idSong: String)
+Elimina una canción de una playlist
+* idList: Id de la playlist a la que se quiere quitar la canción.
+* idSong: Id de la cancion que se quiere quitar de la playlist.
 _[...]_
 
 ## cierzo.modelo.interfaces.user
