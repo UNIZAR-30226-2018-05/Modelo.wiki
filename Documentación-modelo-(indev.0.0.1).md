@@ -180,10 +180,108 @@ Almacena en la BD la cancion que estas escuchando y en que momento de esta se en
 * time: Tiempo en el que esta escuchando.
 _[...]_
 
-## cierzo.modelo.interfaces.user
-**Extiende cierzo.modelo.interfaces.person**
+## cierzo.modelo.interfaces.Album
+**Extiende cierzo.modelo.interfaces.SongListWithImage**
 
-Clase del objeto User. Objeto con la información de un usuario.
+Intefaz del objeto Album. Objeto con la información de un álbum representado como una lista de canciones con una imagen de portada y artista.
 
-### User(id: String, name: String, bio: String, username: String, mail: String, friends: List<String>)
-_[...]_
+_Cada parámetro tiene su método get._
+
+### Album(name: String, songs: List<Song>, image: String, creationDate: Date, artist: Artist)
+* name: Nombre del álbum.
+* songs: Lista de canciones en el álbum.
+* image: ¿URL? de la caratula del álbum.
+* creationDate: Fecha de publicación del álbum.
+* artist: Artista que publica el álbum (solo 1).
+
+## cierzo.modelo.interfaces.Artist
+** Extiende cierzo.modelo.interfaces.Person**
+
+Interfaz del objeto Artist. Objeto con la información de un artista. Los grupos son considerados como un artista.
+
+_Cada parámetro tiene su método get_
+
+### Artist(id: String, name: String, bio: String, albums: List<Album>, songs: List<Song>, image: String)
+* id: ID del artista.
+* name: Nombre del artista.
+* bio: Información biográfica del artista.
+* albums: Lista de álbumes publicados por el artista.
+* songs: Lista de canciones publicadas por el artista.
+* image: Imagen del artista.
+
+## cierzo.modelo.interfaces.Person
+
+Interfaz Person. Interfaz que agrupa los elementos comunes de personas como usuarios y artistas. Se recomienda su uso para tratar de igual manera listas de canciones y álbumes.
+
+_Cada parámetro tiene su método get_
+
+### Person(id: String, name: String, bio: String)
+* id: ID.
+* name: Nombre.
+* bio: Información biográfica.
+
+## cierzo.modelo.interfaces.Song
+
+Interfaz del objeto Song. Objeto con la información de una canción.
+
+_Cada parámetro tiene su método get_
+
+### Song(id: String, name: String, length: Int, author: List<Artist>, genre: String, album: Album, image: String)
+* id: ID de la canción.
+* name: Título de la canción.
+* length: Longitud en segundos de la canción.
+* author: Lista de autores de la canción.
+* genre: Género al que pertenece la canción.
+* album: Álbum al que pertenece la canción.
+* image: ¿URL? de la caratula de la canción.
+
+## cierzo.modelo.interfaces.SongList
+
+Interfaz SongList. Interfaz que agrupa el funcionamiento de las listas de canciones.
+
+_Cada parámetro tiene su método get_
+
+### SongList(name: String, songs: List<Song>, creationDate: Date, description: String, owner: User?)
+* name: Nombre de la lista.
+* songs: Canciones en la lista.
+* creationDate: Fecha de creación de la lista.
+* description: Descripción de la lista.
+* owner: Creador de la lista. **Puede ser null**.
+
+## cierzo.modelo.interfaces.SongListWithImage
+** Extiende cierzo.modelo.interfaces.SongList
+
+Interfaz SongListWithImage. Interfaz que agrupa las listas de canciones con imagen/carátula/portada.
+
+_Cada parámetro tiene su método get_
+
+### SongListWithImage(name : String, songs : List<Song>, creationDate : Date, image : String)
+* name: Nombre de la lista.
+* songs: Canciones en la lista.
+* creationDate: Fecha de creación de la lista.
+* description: Descripción de la lista.
+
+## cierzo.modelo.interfaces.User
+** Extiende cierzo.modelo.interfaces.Person
+
+Interfaz del objeto User. Objeto con la información de usuario.
+
+_Cada parámetro tiene su método get_
+
+### User(id: String, name: String, bio: String, username: String, mail: String, friends: List<User>)
+* id: ID.
+* name: Nombre.
+* bio: Información biográfica.
+* username: nickname del usuario.
+* mail: Correo electrónico del usuario.
+* friends: Lista de amigos del usuario.
+
+***
+***
+
+Cambios previstos para la próxima versión:
+- Song: Cambiar lenght por length.
+- SongList, SongWithImage: Estudiar el manejo de las imágenes y owners de las listas. Posible nueva clase SongListWithOwner o eliminación de SongWithImage para añadirlo como parámetro nullable.
+- SongListWithImage: El constructor dice SongList en vez de SongListWithImage. Falta owner y description.
+- Revisar: Objetos con listas de objetos. Puede dar a objetos muy pesados.
+***
