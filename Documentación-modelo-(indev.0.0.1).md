@@ -128,13 +128,56 @@ Registra un nuevo usuario en la BD
 
 
 ### loginUser(user: User)
-Login un nuevo usuario en la BD
+Login un usuario en la BD
 * user: Usuario a hacer login.
 
 
 ### logoutUser(user: User)
-Logout un nuevo usuario en la BD
+Logout un usuario en la BD
 * user: Usuario a hacer logout.
+
+
+### followUser(idUser: String)
+Seguir un usuario en la BD
+* idUser: Usuario a seguir.
+
+
+### unfollowUser(idUser: String)
+Dejar de Seguir un usuario en la BD
+* idUser: Usuario a dejar de seguir.
+
+
+### myAccountInfo(idUser: String): User
+Obtiene de la API la informacion de un usuario y la mete en un objeto del tipo User
+* idUser: Usuario a obtener información.
+
+
+### updateAccountInfo(idUser: String, user: User)
+Actualiza la información de un usuario
+* idUser: Usuario a actualizar información.
+* user: Nueva información del usuario.
+
+
+### deleteAccount(idUser: String)
+Elimina un usuario del sistema
+* idUser: Usuario a eliminar.
+
+
+### updateCredentialsAccount(idUser: String, user: User)
+Actualiza las credenciales de un usuario
+* idUser: Usuario a modificar las credenciales.
+* user: Nuevas credenciales del usuario.
+
+
+### fetchSongMoment(): Song
+Obtiene de la API a ultima cancion escuchada y el momento en el que se ha quedado y lo mete en un objeto de la clase Song
+
+### saveSongMoment(idUser: String, playList: SongList, song: Song, time: Int)
+Almacena en la BD la cancion que estas escuchando y en que momento de esta se encuentra
+* idUser: ID del usuario que esta escuchando.
+* playList: Playlist en la que esta escuchando la canción.
+* song: Canción que esta escuchando.
+* time: Tiempo en el que esta escuchando.
 _[...]_
 
 ## cierzo.modelo.interfaces.user
